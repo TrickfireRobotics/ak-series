@@ -45,7 +45,7 @@ ServoSendFrame::operator can_frame() {
   can_frame f{};
   f.can_id = static_cast<canid_t>(mFrameHeader);
   f.can_id = f.can_id | CAN_EFF_FLAG;
-  f.len8_dlc = 8;
+  f.can_dlc = 8;
   std::copy(mData.begin(), mData.end(), f.data);
   return f;
 }
@@ -200,7 +200,7 @@ ServoRecvFrame::operator can_frame() {
   can_frame f{};
   f.can_id = static_cast<canid_t>(mFrameHeader);
   f.can_id = f.can_id | CAN_EFF_FLAG;
-  f.len8_dlc = 8;
+  f.can_dlc = 8;
   std::copy(mData.begin(), mData.end(), f.data);
   return f;
 }
