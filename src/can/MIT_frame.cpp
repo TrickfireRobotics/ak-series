@@ -1,5 +1,6 @@
 #include "can/MIT_frame.hpp"
 #include "motors/Motors.hpp"
+#include <linux/version.h>
 
 enum class EnterMitMode { EnterMotorControlMode = 0, ExitMotorControlMode, SetCurrentMotorPositon };
 
@@ -90,6 +91,10 @@ MitRecvFrame::operator can_frame() {
   can_frame frame{};
   frame.can_id = mCanId;
   std::copy(mData.begin(), mData.end(), &frame.data[0]);
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(5, 11, 0)
   frame.len = 8;
+#else
+  frame.can_dlc = len;
+#endif
   return frame;
 }

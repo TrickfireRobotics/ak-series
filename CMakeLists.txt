@@ -101,7 +101,7 @@ if(BUILD_TESTING)
 endif()
 
 if(PYTHON_BINDINGS)
-  find_package(pybind11 QUIET)
+  find_package(Python3 QUIET)
   set_target_properties(ak_series_lib PROPERTIES POSITION_INDEPENDENT_CODE ON)
 
   include("${CMAKE_SOURCE_DIR}/python/litgen_cmake.cmake")
