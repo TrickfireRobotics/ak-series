@@ -39,7 +39,11 @@ MitSendFrame::operator can_frame() {
   padData();
   can_frame frame{};
   frame.can_id = mCanId;
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(5, 11, 0)
   frame.len = 8;
+#else
+  frame.can_dlc = len;
+#endif
   std::copy(mData.begin(), mData.end(), &frame.data[0]);
   return frame;
 }
@@ -96,5 +100,6 @@ MitRecvFrame::operator can_frame() {
 #else
   frame.can_dlc = len;
 #endif
+
   return frame;
 }
